@@ -1,0 +1,73 @@
+/* cards.css — the cards themselves: huge value, suit shape and colour,
+   ink-cost gem, name and effect. Hover lifts and tilts; dealt cards slide
+   in with weight; floodback cards wear a red warning frame. */
+
+.card {
+  position: relative; width: 146px; height: 206px; flex: 0 0 auto;
+  border-radius: 16px; padding: 10px 10px 8px; cursor: pointer; user-select: none;
+  color: #101828;
+  background:
+    radial-gradient(120px 90px at 50% 30%, var(--suit-glow) 0%, transparent 70%),
+    linear-gradient(165deg, #fffdf4 0%, #f3ead2 55%, #e2d3ac 100%);
+  border: 4px solid var(--suit);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6), inset 0 0 0 3px rgba(255, 255, 255, 0.65), inset 0 -18px 26px rgba(0, 0, 0, 0.14);
+  transition: transform 0.16s cubic-bezier(0.2, 1.5, 0.4, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+.card::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 11px;
+  border: 2px solid color-mix(in srgb, var(--suit) 55%, transparent); pointer-events: none;
+}
+#hand .card:hover { transform: translateY(-26px) rotate(-1.4deg) scale(1.07); z-index: 5;
+  box-shadow: 0 30px 44px rgba(0, 0, 0, 0.65), 0 0 30px var(--suit-glow); }
+.card.unplayable { filter: grayscale(0.75) brightness(0.62); cursor: not-allowed; }
+.card.just-drawn { animation: dealIn 0.55s cubic-bezier(0.2, 1.35, 0.35, 1) both; }
+@keyframes dealIn {
+  0% { transform: translate(190px, -260px) rotate(16deg) scale(0.6); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+.card-cost {
+  position: absolute; top: -13px; left: -13px; width: 42px; height: 42px; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #ecd9ff, #8b4de8 62%, #4a1a9e);
+  color: #fff; font-size: 23px; font-weight: 900;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.55));
+}
+.card-value {
+  font-size: 56px; font-weight: 900; line-height: 0.95; text-align: center;
+  color: var(--suit-deep); text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8), 0 0 18px var(--suit-glow);
+}
+.card-suit { text-align: center; margin: -2px 0 1px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)); }
+.card-name { font-size: 15.5px; font-weight: 900; text-align: center; line-height: 1.12; color: #1c2438; }
+.card-suitname { font-size: 12px; font-weight: 900; letter-spacing: 1.6px; text-align: center; color: var(--suit-deep); text-transform: uppercase; margin-top: 2px; }
+.card-effect {
+  position: absolute; left: 8px; right: 8px; bottom: 8px;
+  font-size: 11.8px; font-weight: 700; line-height: 1.28; text-align: center;
+  background: color-mix(in srgb, var(--suit) 20%, white); border-radius: 8px; padding: 4px 5px; color: #26304a;
+}
+.card-key {
+  position: absolute; bottom: -11px; right: -9px; width: 27px; height: 27px; z-index: 3;
+  background: #101828; color: #ffd75e; border: 2px solid #ffd75e; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px;
+}
+.card-small { width: 118px; height: 160px; cursor: default; margin: 0 auto; }
+.card-small .card-value { font-size: 44px; }
+.card-small .card-name { font-size: 14px; }
+.card-small .card-effect { display: none; }
+.card-small .card-cost { width: 36px; height: 36px; font-size: 19px; }
+
+.card.floodback-card {
+  border-color: #c81e3a;
+  background:
+    radial-gradient(120px 90px at 50% 30%, #ffb3c0 0%, transparent 70%),
+    linear-gradient(165deg, #fff2f2 0%, #f6d9d9 55%, #e3b3b3 100%);
+  animation: floodWobble 1.6s ease-in-out infinite;
+}
+@keyframes floodWobble { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg) translateY(-4px); } }
+.floodback-tag {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-9deg); z-index: 4;
+  background: #c81e3a; color: #fff; font-size: 11.5px; font-weight: 900; letter-spacing: 0.6px;
+  padding: 3px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+}
+.suit-icon { vertical-align: middle; }

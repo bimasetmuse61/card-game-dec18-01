@@ -1,0 +1,64 @@
+/* screens.css — title, draft, help, win and loss screens over the table. */
+
+.screen {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 18px 40px; animation: screenIn 0.5s ease both;
+}
+@keyframes screenIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.title-kicker { font-size: 17px; font-weight: 900; letter-spacing: 6px; color: #ffb37a; }
+.game-title {
+  font-size: 104px; font-weight: 900; letter-spacing: 4px; line-height: 1.02; color: #eaf6ff;
+  text-shadow: 0 0 38px rgba(56, 200, 232, 0.85), 0 6px 0 rgba(2, 20, 36, 0.9);
+}
+.game-title span { color: #38c8e8; }
+.title-hook { max-width: 880px; font-size: 21.5px; line-height: 1.5; color: #cdefff; margin: 10px 0 16px; }
+.title-hook b { color: #ffd75e; }
+.title-suits { display: flex; gap: 18px; margin-bottom: 14px; }
+.title-suit {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: rgba(3, 20, 36, 0.66); border: 2px solid var(--suit); border-radius: 16px;
+  padding: 12px 22px 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.title-suit b { font-size: 19px; color: var(--suit); letter-spacing: 1px; }
+.title-suit span { font-size: 13.5px; color: #9fc6dd; font-weight: 700; }
+.title-counts { font-size: 17px; font-weight: 900; letter-spacing: 1px; color: #a5ecff; margin-bottom: 20px; }
+.title-controls { margin-top: 14px; font-size: 15px; color: #9fc6dd; font-weight: 700; }
+
+.big-btn {
+  border: none; cursor: pointer; border-radius: 18px; padding: 19px 54px;
+  background: linear-gradient(180deg, #ffe29a, #ffb37a 45%, #ff7a3c);
+  color: #2a0e02; font-size: 29px; font-weight: 900; letter-spacing: 1.5px;
+  box-shadow: 0 14px 34px rgba(255, 122, 60, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.13s ease, filter 0.13s ease;
+  animation: btnPulse 1.8s ease-in-out infinite;
+}
+.big-btn:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.09); }
+@keyframes btnPulse { 0%, 100% { box-shadow: 0 14px 34px rgba(255, 122, 60, 0.4); } 50% { box-shadow: 0 14px 46px rgba(255, 183, 40, 0.75); } }
+
+.screen-title { font-size: 54px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 28px rgba(56, 200, 232, 0.8), 0 4px 0 rgba(0, 0, 0, 0.5); }
+.screen-sub { font-size: 19.5px; color: #cdefff; margin: 10px 0 18px; max-width: 860px; line-height: 1.45; }
+.draft-cards { display: flex; gap: 34px; margin: 8px 0 16px; }
+.draft-choice { transition: transform 0.16s cubic-bezier(0.2, 1.5, 0.4, 1); border-radius: 18px; }
+.draft-choice:hover { transform: translateY(-16px) scale(1.06) rotate(-1deg); }
+.draft-choice .card { width: 176px; height: 248px; }
+.draft-choice .card-value { font-size: 72px; }
+
+.end-emoji { font-size: 74px; animation: foeBob 2.6s ease-in-out infinite; }
+.win-screen .screen-title { color: #ffd75e; text-shadow: 0 0 34px rgba(255, 183, 40, 0.9), 0 4px 0 rgba(0, 0, 0, 0.5); }
+.loss-screen .screen-title { color: #ff8fa3; text-shadow: 0 0 34px rgba(200, 30, 58, 0.85), 0 4px 0 rgba(0, 0, 0, 0.5); }
+.end-stats { display: flex; gap: 16px; margin: 8px 0 26px; }
+.end-stats div {
+  background: rgba(3, 20, 36, 0.7); border: 1.5px solid rgba(165, 236, 255, 0.35);
+  border-radius: 14px; padding: 13px 24px; display: flex; flex-direction: column;
+}
+.end-stats b { font-size: 36px; color: #ffd75e; }
+.end-stats span { font-size: 12px; font-weight: 900; letter-spacing: 1.6px; color: #9fc6dd; }
+
+.help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1020px; margin: 16px 0 24px; text-align: left; }
+.help-grid > div {
+  background: rgba(3, 20, 36, 0.72); border: 1.5px solid rgba(165, 236, 255, 0.3);
+  border-radius: 16px; padding: 16px 20px;
+}
+.help-grid h3 { font-size: 21px; color: #ffd75e; margin-bottom: 7px; }
+.help-grid p { font-size: 16.5px; line-height: 1.55; color: #cdefff; }

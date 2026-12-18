@@ -1,5 +1,11 @@
 # UNDERCURRENT
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/bimasetmuse61/card-game-dec18-01/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/bimasetmuse61/card-game-dec18-01/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
+Entered in the [make.fun best card game bounty](https://make.fun/bounty/best-card-game-20261218-0000).
+
 **Every card you play floods back into the enemy's hand two turns later, +2
 stronger — unless you anchor it with a combo.**
 
